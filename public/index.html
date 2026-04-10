@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyitiChat 2026 | Premium Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash">
+        <div class="splash-card glass-panel">
+            <svg class="splash-icon" data-lucide="video"></svg>
+            <h1 class="logo">Ayiti<span>Chat</span></h1>
+            <p style="color: var(--text-dim); margin-top: 10px;">Eksperyans video chat ki pi modèn nan Ayiti</p>
+            
+            <div class="filter-section">
+                <select id="dept-select" class="dept-dropdown">
+                    <option value="Global">📍 Tout Ayiti (Global)</option>
+                    <option value="Artibonite">Artibonite</option>
+                    <option value="Centre">Centre</option>
+                    <option value="Grand'Anse">Grand'Anse</option>
+                    <option value="Nippes">Nippes</option>
+                    <option value="Nord">Nord</option>
+                    <option value="Nord-Est">Nord-Est</option>
+                    <option value="Nord-Ouest">Nord-Ouest</option>
+                    <option value="Ouest">Ouest</option>
+                    <option value="Sud">Sud</option>
+                    <option value="Sud-Est">Sud-Est</option>
+                    <option value="Dyaspora">🌎 Dyaspora</option>
+                </select>
+            </div>
+
+            <button id="start-btn" class="btn-enter">Kòmanse Kounye a</button>
+            <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 20px;">Lè w antre, ou dakò ak tout règ kominote a. 🇭🇹</p>
+        </div>
+    </div>
+
+    <header class="glass-panel">
+        <div class="logo">Ayiti<span>Chat</span> 🇭🇹</div>
+        <div class="online-status">
+            <span class="pulse-dot"></span>
+            <span id="online-count">0</span> moun konekte
+        </div>
+    </header>
+
+    <main class="main-app">
+        <!-- Video Part -->
+        <section class="video-grid">
+            <div class="remote-stream">
+                <video id="remote-video" autoplay playsinline></video>
+                <div id="searching-overlay" class="streaming-overlay">
+                    <div class="glow-loader"></div>
+                    <p id="searching-text" style="margin-top: 20px; font-weight: 600;">M'ap chèche yon moun pou ou...</p>
+                </div>
+                <!-- Partner Badge -->
+                <div id="partner-info" class="glass-panel hide" style="position: absolute; top: 20px; left: 20px; padding: 10px 20px; z-index: 10;">
+                    <span id="partner-location" style="font-weight: 700; font-size: 0.9rem;">📍 Konekte</span>
+                </div>
+            </div>
+
+            <div class="local-stream">
+                <video id="local-video" autoplay playsinline muted></video>
+            </div>
+
+            <!-- Global Action Bar -->
+            <div class="action-bar glass-panel">
+                <button id="next-btn" class="btn-circle btn-next">
+                    <i data-lucide="zap"></i> Pwochen
+                </button>
+                <div style="width: 1px; background: var(--glass-border); margin: 0 10px;"></div>
+                <button id="toggle-mic" class="btn-circle btn-sec"><i data-lucide="mic"></i></button>
+                <button id="toggle-cam" class="btn-circle btn-sec"><i data-lucide="video"></i></button>
+                <button id="report-btn" class="btn-circle btn-sec" style="color: var(--accent-red);"><i data-lucide="shield-alert"></i></button>
+            </div>
+        </section>
+
+        <!-- Sidebar Chat -->
+        <section class="sidebar glass-panel">
+            <div id="chat-messages" class="chat-box">
+                <div class="system-msg" style="text-align: center; color: var(--text-dim); font-size: 0.8rem; margin-bottom: 20px;">🚀 Byenvini nan AyitiChat 2026.</div>
+            </div>
+
+            <div class="chat-footer">
+                <div class="emoji-bar">
+                    <button class="emoji-modern">😂</button>
+                    <button class="emoji-modern">❤️</button>
+                    <button class="emoji-modern">🔥</button>
+                    <button class="emoji-modern">🇭🇹</button>
+                    <button class="emoji-modern">🙏</button>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="chat-field" placeholder="Ekri yon mesaj..." autocomplete="off">
+                    <button id="send-btn" class="btn-send"><i data-lucide="send"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[build]
+  # Kote fichye HTML/CSS/JS yo ye a
+  publish = "public"
+
+[[redirects]]
+  # Sa asire ke si gen nenpòt erè, li retounen sou index.html
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,379 @@
+:root {
+    --bg-dark: #020617;
+    --primary: #10b981;
+    --primary-glow: rgba(16, 185, 129, 0.4);
+    --secondary: #06b6d4;
+    --accent-red: #ef4444;
+    --glass: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --font-heading: 'Sora', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(6, 184, 212, 0.15) 0%, transparent 40%);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ANIMASYON BACKGROUND 2026 --- */
+body::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+    animation: rotate 30s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- ESTIL GLASSMORPHISM --- */
+.glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+header {
+    height: 80px;
+    margin: 15px;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.online-status {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 16px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    border: 1px solid var(--glass-border);
+}
+
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--primary);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- APP CONTAINER --- */
+.main-app {
+    flex: 1;
+    display: flex;
+    padding: 0 15px 15px 15px;
+    gap: 20px;
+    height: calc(100vh - 110px);
+}
+
+.video-grid {
+    flex: 3;
+    display: grid;
+    grid-template-rows: 1fr;
+    position: relative;
+    gap: 20px;
+}
+
+.remote-stream {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+}
+
+.local-stream {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    width: 240px;
+    height: 160px;
+    border-radius: 20px;
+    z-index: 10;
+    border: 2px solid var(--glass-border);
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- OVERLAY & BUTTONS --- */
+.streaming-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(2, 6, 23, 0.85);
+    z-index: 5;
+    transition: all 0.5s ease;
+}
+
+.streaming-overlay.ready {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.glow-loader {
+    width: 80px;
+    height: 80px;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--primary);
+    border-left: 3px solid var(--secondary);
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* --- CONTROL PANEL --- */
+.action-bar {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    padding: 12px 24px;
+    z-index: 20;
+}
+
+.btn-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-circle svg { width: 24px; height: 24px; stroke-width: 2px; }
+
+.btn-next {
+    width: auto;
+    padding: 0 35px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--accent-red), #991b1b);
+    font-weight: 800;
+    font-size: 1.1rem;
+    gap: 12px;
+    box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+}
+
+.btn-next:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px rgba(239, 68, 68, 0.5); }
+
+.btn-sec {
+    background: rgba(255, 255, 255, 0.1);
+}
+.btn-sec:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* --- SIDEBAR CHAT --- */
+.sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chat-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.msg-bubble {
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    max-width: 90%;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.msg-bubble.partner {
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+}
+
+.msg-bubble.me {
+    background: linear-gradient(135deg, var(--primary), #059669);
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+    box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.chat-footer {
+    padding: 20px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.emoji-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.emoji-modern {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.emoji-modern:hover { transform: translateY(-5px); background: rgba(255,255,255,0.1); }
+
+.input-group {
+    display: flex;
+    gap: 12px;
+}
+
+#chat-field {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    color: white;
+    outline: none;
+}
+
+#chat-field:focus { border-color: var(--primary); }
+
+.btn-send {
+    background: var(--primary);
+    border: none;
+    border-radius: 14px;
+    width: 50px;
+    color: white;
+    cursor: pointer;
+}
+
+/* --- SPLASH SCREEN MODÈNE --- */
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.splash-card {
+    width: 420px;
+    padding: 50px;
+    text-align: center;
+}
+
+.splash-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 25px;
+    color: var(--primary);
+}
+
+.dept-dropdown {
+    width: 100%;
+    margin: 25px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: white;
+}
+
+.btn-enter {
+    width: 100%;
+    padding: 18px;
+    background: var(--primary);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 20px var(--primary-glow);
+}
+
+.hide { display: none !important; }
+
+/* Responsive Mobile */
+@media (max-width: 900px) {
+    .main-app { flex-direction: column; }
+    header { height: 60px; margin: 5px; }
+    .video-grid { flex: 2; }
+    .sidebar { flex: 1; position: absolute; bottom: 0; left: 0; width: 100%; height: 35vh; background: var(--bg-dark); }
+    .local-stream { width: 120px; height: 180px; bottom: 15px; right: 15px; }
+    .action-bar { width: 90%; bottom: 20px; }
+}
